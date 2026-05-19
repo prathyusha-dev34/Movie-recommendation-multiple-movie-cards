@@ -1,0 +1,159 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 20px;
+  background: #f4f4f4;
+  transition: 0.3s;
+}
+
+.dark {
+  background: #121212;
+}
+
+/* Header */
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.top-bar h1 {
+  color: black;
+}
+
+.dark .top-bar h1 {
+  color: white;
+}
+
+.theme-btn {
+  padding: 10px 15px;
+  border: none;
+  background: crimson;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Search + Filter */
+
+.filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.search-bar,
+.genre-filter {
+  padding: 10px;
+  width: 220px;
+  border-radius: 5px;
+  border: 1px solid gray;
+}
+
+/* Movie Cards */
+
+.movie-container {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(250px, 1fr)
+  );
+  gap: 20px;
+}
+
+.movie-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px
+    rgba(0, 0, 0, 0.1);
+}
+
+.dark .movie-card {
+  background: #1e1e1e;
+}
+
+.movie-card:hover {
+  transform: translateY(-8px);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.movie-content {
+  padding: 15px;
+  text-align: center;
+}
+
+.movie-card h2 {
+  color: black;
+  margin-bottom: 10px;
+}
+
+.dark .movie-card h2 {
+  color: white;
+}
+
+.genre {
+  color: crimson;
+  margin-bottom: 10px;
+}
+
+.rating {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: gold;
+}
+
+.description {
+  margin-bottom: 15px;
+  color: #444;
+}
+
+.dark .description {
+  color: white;
+}
+
+.movie-card button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: crimson;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.movie-card button:hover {
+  background: black;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .top-bar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .search-bar,
+  .genre-filter {
+    width: 100%;
+  }
+}
